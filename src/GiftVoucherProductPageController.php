@@ -30,6 +30,13 @@ class GiftVoucherProductPageController extends ProductController
         'setamount',
     ];
 
+    /**
+     * The hard upper limit for any amount, even if the page has no (or a higher) maximum amount.
+     *
+     * @var float
+     */
+    private static $absolute_maximum_amount = 10000;
+
     public function AddNewPriceForm()
     {
         if ($this->canPurchase()) {
@@ -73,8 +80,8 @@ class GiftVoucherProductPageController extends ProductController
     public function doaddnewpriceform(array $data, Form $form)
     {
         //check amount
-        $amount = $this->parseFloat($data['Amount']);
-        if ($this->MinimumAmount > 0 && ($amount < $this->MinimumAmount)) {
+        $amount = round($this->parseFloat($data['Amount'] ?? 0), 2);
+        if ($amount <= 0 || ($this->MinimumAmount > 0 && ($amount < $this->MinimumAmount))) {
             $form->sessionMessage(
                 _t('GiftVoucherProductPage.ERRORINFORMTOOLOW', 'Please enter a higher amount.'),
                 'bad'
@@ -84,7 +91,11 @@ class GiftVoucherProductPageController extends ProductController
 
             return;
         }
-        if ($this->MaximumAmount > 0 && ($amount > $this->MaximumAmount)) {
+        $absoluteMaximum = (float) $this->config()->get('absolute_maximum_amount');
+        if (
+            ($this->MaximumAmount > 0 && ($amount > $this->MaximumAmount)) ||
+            ($absoluteMaximum > 0 && ($amount > $absoluteMaximum))
+        ) {
             $form->sessionMessage(_t('GiftVoucherProductPage.ERRORINFORMTOOHIGH', 'Please enter a lower amount.'), 'bad');
             $form->setSessionData($data);
             $this->redirectBack();
