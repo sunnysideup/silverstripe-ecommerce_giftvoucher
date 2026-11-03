@@ -2,7 +2,6 @@
 
 namespace Sunnysideup\EcommerceGiftvoucher;
 
-use SilverStripe\Core\Convert;
 use SilverStripe\Forms\CurrencyField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\Form;
@@ -143,7 +142,7 @@ class GiftVoucherProductPageController extends ProductController
         if ($amount) {
             $this->getRequest()->getSession()->set('GiftVoucherProductPageAmount', $amount);
         }
-        $description = urldecode(Convert::raw2sql($request->param('OtherID')));
+        $description = preg_replace('/[^a-zA-Z0-9\s]/', '', urldecode((string) $request->param('OtherID')));
         if ($description) {
             $this->getRequest()->getSession()->set('GiftVoucherProductPageDescription', $description);
         }
