@@ -12,7 +12,6 @@ use SilverStripe\Forms\TextField;
 use SilverStripe\Security\Member;
 use Sunnysideup\Ecommerce\Pages\Product;
 use Sunnysideup\EcommerceGiftvoucher\Model\GiftVoucherProductPageProductOrderItem;
-use Page;
 
 /**
  * Class \Sunnysideup\EcommerceGiftvoucher\GiftVoucherProductPage
@@ -110,7 +109,7 @@ class GiftVoucherProductPage extends Product
         return !(bool) SiteTree::get()->filter(['ClassName' => static::class])->exists();
     }
 
-    public function canPurchase(Member $member = null, $checkPrice = true)
+    public function canPurchase(?Member $member = null, $checkPrice = true)
     {
         return parent::canPurchase($member, false);
     }

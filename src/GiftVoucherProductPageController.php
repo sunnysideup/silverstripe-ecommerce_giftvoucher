@@ -2,11 +2,11 @@
 
 namespace Sunnysideup\EcommerceGiftvoucher;
 
+use SilverStripe\Forms\Validation\RequiredFieldsValidator;
 use SilverStripe\Forms\CurrencyField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\Form;
 use SilverStripe\Forms\FormAction;
-use SilverStripe\Forms\RequiredFields;
 use SilverStripe\Forms\TextField;
 use Sunnysideup\Ecommerce\Api\ShoppingCart;
 use Sunnysideup\Ecommerce\Interfaces\BuyableModel;
@@ -17,9 +17,9 @@ use Sunnysideup\Ecommerce\Pages\ProductController;
 /**
  * Class \Sunnysideup\EcommerceGiftvoucher\GiftVoucherProductPageController
  *
- * @property \Sunnysideup\EcommerceGiftvoucher\GiftVoucherProductPage $dataRecord
- * @method \Sunnysideup\EcommerceGiftvoucher\GiftVoucherProductPage data()
- * @mixin \Sunnysideup\EcommerceGiftvoucher\GiftVoucherProductPage
+ * @property GiftVoucherProductPage $dataRecord
+ * @method GiftVoucherProductPage data()
+ * @mixin GiftVoucherProductPage
  */
 class GiftVoucherProductPageController extends ProductController
 {
@@ -64,7 +64,7 @@ class GiftVoucherProductPageController extends ProductController
             $actions = FieldList::create(
                 FormAction::create('doaddnewpriceform', $this->ActionFieldLabel)
             );
-            $requiredFields = RequiredFields::create($requiredFields);
+            $requiredFields = RequiredFieldsValidator::create($requiredFields);
 
             return Form::create(
                 $controller = $this,
