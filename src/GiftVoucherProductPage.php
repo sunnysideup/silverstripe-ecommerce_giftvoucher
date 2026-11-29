@@ -60,104 +60,7 @@ class GiftVoucherProductPage extends Product
 
     private static $table_name = 'GiftVoucherProductPage';
 
-    private static array $scaffold_cms_fields_settings = [
-        'ignoreFields' => [
-            // fields added manually
-            'DescriptionFieldLabel',
-            'AmountFieldLabel',
-            'ActionFieldLabel',
-            'MinimumAmount',
-            'MaximumAmount',
-            'RecommendedAmounts',
-            'CanSetDescription',
-            'DefaultDescription',
 
-            // settings field
-            'AlwaysHideFromSearchAndMenus',
-
-            // from product
-            'Weight',
-            'Price',
-            'Model',
-            'HasPhysicalDispatch',
-            'FeaturedProduct',
-        ],
-    ];
-
-
-    private static array $scaffold_cms_fields_settings = [
-        'ignoreFields' => [
-            'DescriptionFieldLabel',
-            'AmountFieldLabel',
-            'ActionFieldLabel',
-            'MinimumAmount',
-            'MaximumAmount',
-            'RecommendedAmounts',
-            'CanSetDescription',
-            'DefaultDescription',
-            'Weight',
-            'Price',
-            'Model',
-            'HasPhysicalDispatch',
-            'FeaturedProduct',
-        ],
-    ];
-
-
-    private static array $scaffold_cms_fields_settings = [
-        'ignoreFields' => [
-            'DescriptionFieldLabel',
-            'AmountFieldLabel',
-            'ActionFieldLabel',
-            'MinimumAmount',
-            'MaximumAmount',
-            'RecommendedAmounts',
-            'CanSetDescription',
-            'DefaultDescription',
-            'Price',
-            'Weight',
-            'Model',
-            'HasPhysicalDispatch',
-            'FeaturedProduct',
-        ],
-    ];
-
-    private static array $scaffold_cms_fields_settings = [
-        'ignoreFields' => [
-            'DescriptionFieldLabel',
-            'AmountFieldLabel',
-            'ActionFieldLabel',
-            'MinimumAmount',
-            'MaximumAmount',
-            'RecommendedAmounts',
-            'CanSetDescription',
-            'DefaultDescription',
-            'Price',
-            'Weight',
-            'Model',
-            'HasPhysicalDispatch',
-            'FeaturedProduct',
-            'AlwaysHideFromSearchAndMenus',
-        ],
-    ];
-
-    private static array $scaffold_cms_fields_settings = [
-        'ignoreFields' => [
-            'DescriptionFieldLabel',
-            'AmountFieldLabel',
-            'ActionFieldLabel',
-            'MinimumAmount',
-            'MaximumAmount',
-            'RecommendedAmounts',
-            'CanSetDescription',
-            'DefaultDescription',
-            'Price',
-            'Weight',
-            'Model',
-            'HasPhysicalDispatch',
-            'FeaturedProduct',
-        ],
-    ];
 
     private static $db = [
         'DescriptionFieldLabel' => 'Varchar(255)',
@@ -204,21 +107,6 @@ class GiftVoucherProductPage extends Product
         'DefaultDescription' => 'e.g. generic product, this field is optional',
     ];
 
-    private static array $scaffold_cms_fields_settings = [
-        'ignoreFields' => [
-            'DescriptionFieldLabel',
-            'AmountFieldLabel',
-            'ActionFieldLabel',
-            'MinimumAmount',
-            'MaximumAmount',
-            'RecommendedAmounts',
-            'CanSetDescription',
-            'DefaultDescription',
-            'AlwaysHideFromSearchAndMenus',
-        ],
-        'ignoreRelations' => [],
-    ];
-
     private static $singular_name = 'Any Price Product';
 
     private static $plural_name = 'Any Price Products';
@@ -252,7 +140,7 @@ class GiftVoucherProductPage extends Product
     }
 
     #[Override]
-    public function canPurchase(Member $member = null, $checkPrice = true)
+    public function canPurchase(?Member $member = null, $checkPrice = true)
     {
         return parent::canPurchase($member, false);
     }
@@ -307,25 +195,6 @@ class GiftVoucherProductPage extends Product
 
         return $fields;
     }
-    private static $table_name = 'GiftVoucherProductPage';
-
-    private static array $scaffold_cms_fields_settings = [
-        'ignoreFields' => [
-            'DescriptionFieldLabel',
-            'AmountFieldLabel',
-            'ActionFieldLabel',
-            'MinimumAmount',
-            'MaximumAmount',
-            'RecommendedAmounts',
-            'CanSetDescription',
-            'DefaultDescription',
-            'Weight',
-            'Price',
-            'Model',
-            'HasPhysicalDispatch',
-            'FeaturedProduct',
-        ],
-    ];
 
     #[Override]
     protected function onBeforeWrite()
