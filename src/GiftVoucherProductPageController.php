@@ -3,7 +3,6 @@
 namespace Sunnysideup\EcommerceGiftvoucher;
 
 use SilverStripe\Forms\Validation\RequiredFieldsValidator;
-use SilverStripe\Core\Convert;
 use SilverStripe\Forms\CurrencyField;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\Form;
@@ -29,6 +28,13 @@ class GiftVoucherProductPageController extends ProductController
         'doaddnewpriceform',
         'setamount',
     ];
+
+    /**
+     * The hard upper limit for any amount, even if the page has no (or a higher) maximum amount.
+     *
+     * @var float
+     */
+    private static $absolute_maximum_amount = 10000;
 
     public function AddNewPriceForm()
     {
@@ -74,8 +80,8 @@ class GiftVoucherProductPageController extends ProductController
     public function doaddnewpriceform(array $data, Form $form)
     {
         //check amount
-        $amount = $this->parseFloat($data['Amount']);
-        if ($this->MinimumAmount > 0 && ($amount < $this->MinimumAmount)) {
+        $amount = round($this->parseFloat($data['Amount'] ?? 0), 2);
+        if ($amount <= 0 || ($this->MinimumAmount > 0 && ($amount < $this->MinimumAmount))) {
             $form->sessionMessage(
                 _t('GiftVoucherProductPage.ERRORINFORMTOOLOW', 'Please enter a higher amount.'),
                 'bad'
@@ -86,7 +92,11 @@ class GiftVoucherProductPageController extends ProductController
             return null;
         }
 
-        if ($this->MaximumAmount > 0 && ($amount > $this->MaximumAmount)) {
+        $absoluteMaximum = (float) $this->config()->get('absolute_maximum_amount');
+        if (
+            ($this->MaximumAmount > 0 && ($amount > $this->MaximumAmount)) ||
+            ($absoluteMaximum > 0 && ($amount > $absoluteMaximum))
+        ) {
             $form->sessionMessage(_t('GiftVoucherProductPage.ERRORINFORMTOOHIGH', 'Please enter a lower amount.'), 'bad');
             $form->setSessionData($data);
             $this->redirectBack();
@@ -137,7 +147,7 @@ class GiftVoucherProductPageController extends ProductController
             $this->getRequest()->getSession()->set('GiftVoucherProductPageAmount', $amount);
         }
 
-        $description = urldecode(Convert::raw2sql($request->param('OtherID')));
+        $description = preg_replace('/[^a-zA-Z0-9\s]/', '', urldecode((string) $request->param('OtherID')));
         if ($description !== '' && $description !== '0') {
             $this->getRequest()->getSession()->set('GiftVoucherProductPageDescription', $description);
         }
@@ -210,4 +220,10 @@ class GiftVoucherProductPageController extends ProductController
     {
         return preg_replace('/[^a-zA-Z0-9 ]/', '', $text);
     }
+
+    public function canCachePage(): bool
+    {
+        return false;
+    }
+
 }
