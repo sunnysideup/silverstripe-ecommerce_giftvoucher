@@ -8,13 +8,26 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/gift_voucher/d/monthly)](https://packagist.org/packages/sunnysideup/gift_voucher)
 
 
-## Documentation
+## TL;DR
 
+![helpfulrobot](https://helpfulrobot.io/sunnysideup/gift_voucher/badge)
 
+### Documentation
 
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/gift_voucher/classes.xhtml)
+[Browse the API](docs/en/index.xhtml)
+
+### Installation
+
+#### Configuration
+
+In the `_config` folder, you will find `*.yml.example` file(s) that show options for
+the configuration of this module. We recommend that you:
+
+  1. copy these `*.yml.example` files into your
+`app/_config` folder
+  2. remove the .example extension
+  3. delete the lines you not care about, and
+  4. adjust the configurations that you would like to use.
 
 
 ## Requirements
